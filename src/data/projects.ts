@@ -26,6 +26,8 @@ export type Project = {
   repoUrl?: string;
   sourceNote?: string;
   featured?: boolean;
+  /** Built fast, pairing with AI coding agents. Shows under the "Vibe coded" filter. */
+  vibe?: boolean;
 };
 
 const screenshot = { width: 1600, height: 1000 };
@@ -174,6 +176,76 @@ export const projects: Project[] = [
     caseStudy: ["Uses WebRTC for video calls and Socket.io for real-time messaging."],
     stack: ["React", "Node.js", "MongoDB", "WebRTC", "Socket.io"],
   },
+
+  /* Vibe coded, late 2026: built pairing with Claude Code and ChatGPT Codex. */
+  ...([
+    {
+      slug: "ashen-road", title: "Pindari: The Ashen Road", category: "3D action-adventure",
+      summary: "A third-person action-adventure for the browser, built in one shot. A small hooded traveller carries a cursed ring across a volcanic wasteland to the fire of a burning mountain. Four areas, three endings and a harder replay.",
+      stack: ["Three.js", "Rapier", "Vite"],
+      liveUrl: "https://pindari-the-ashen-road.pages.dev", liveLabel: "Play the game", repoUrl: "https://github.com/AboubakarArisar/pindari-the-ashen-road",
+    },
+    {
+      slug: "chronos", title: "Chronos", category: "3D history globe",
+      summary: "Watch 5,000 years of history move across a photoreal 3D Earth. Real borders from 3000 BC to today, culture-themed interfaces, period music, clickable events, story tours and video recording for creators.",
+      stack: ["Three.js", "JavaScript", "Vite"],
+      liveUrl: "https://chronos.aboubakarisar.tech", repoUrl: "https://github.com/AboubakarArisar/chronos",
+    },
+    {
+      slug: "nuvqara", title: "Nuvqara", category: "Security scanner",
+      summary: "A security scanner for apps built with AI coding agents. Finds committed secrets and known-vulnerable dependencies, explains them, writes fix prompts for Claude Code, Cursor and Codex, then verifies the fix on the next scan.",
+      stack: ["React", "TypeScript", "Rust", "Cloudflare Pages", "D1", "R2"],
+      liveUrl: "https://nuvqara.aboubakarisar.tech", sourceNote: "Private repository",
+    },
+    {
+      slug: "melofably", title: "Melofably", category: "Instrument studio",
+      summary: "A browser studio for designing, building and playing physically modelled instruments. Shape strings, materials and resonance, and hear the sound you invented.",
+      stack: ["React", "TypeScript", "Faust", "WebAssembly", "Tailwind CSS"],
+      liveUrl: "https://melofably.aboubakarisar.tech", repoUrl: "https://github.com/AboubakarArisar/Melofably",
+    },
+    {
+      slug: "saeedau", title: "Saeedau: Beyond the Dunes", category: "Driving game",
+      summary: "A browser driving game through Pakistan's Thar Desert, from Umerkot past Chhor and Pataho to Saeedau, in local vehicles like the Long Chassis jeep, the Kekro and a Unique 70 motorcycle.",
+      stack: ["React", "TypeScript", "Three.js", "Vite"],
+      liveUrl: "https://towardsaeedau.aboubakarisar.tech", liveLabel: "Play the game", repoUrl: "https://github.com/AboubakarArisar/Saeedau-Beyond-the-Dunes",
+    },
+    {
+      slug: "paperchecksum", title: "PaperChecksum", category: "Research paper audit",
+      summary: "Audits a research paper and reports only the problems it can prove: impossible statistics, references that cannot be found and citations of retracted work, each with the calculation or record behind it. Built for SlayHack 2026.",
+      stack: ["React", "TypeScript", "jStat", "Cloudflare Workers"],
+      liveUrl: "https://paperchecksum.aboubakarisar.tech", sourceNote: "Private repository",
+    },
+    {
+      slug: "paperbench", title: "Paperbench", category: "PDF toolkit",
+      summary: "Merge, split, compress, rotate, convert and sign PDFs in the browser. Files never leave your device. No account, no daily limits.",
+      stack: ["JavaScript", "HTML", "CSS"],
+      liveUrl: "https://paperbench.aboubakarisar.tech", repoUrl: "https://github.com/AboubakarArisar/paperbench",
+    },
+    {
+      slug: "farsun", title: "Far Sun", category: "Space flight game",
+      summary: "A space flight campaign in the browser. Steer, boost and brake through sectors, dock at objectives with assisted targeting, and pick up where you left off.",
+      stack: ["React", "Three.js", "Cloudflare Workers"],
+      liveUrl: "https://farsun.aboubakarisar.tech", liveLabel: "Play the game", sourceNote: "Private repository",
+    },
+    {
+      slug: "thar-safar", title: "Thar Safar", category: "3D bicycle ride",
+      summary: "A Three.js bicycle ride through Achro Thar, from Umerkot City to Saeedau.",
+      stack: ["Three.js", "JavaScript", "Vite"],
+      liveUrl: "https://tharsafar.aboubakarisar.tech", liveLabel: "Take the ride", sourceNote: "Private repository",
+    },
+    {
+      slug: "skycastle-wrapped", title: "SkyCastle Wrapped '26", category: "Community recap",
+      summary: "A Wrapped-style look back at the SkyCastle builder community's 2026.",
+      stack: ["JavaScript", "HTML", "CSS"],
+      liveUrl: "https://skycastlewrapped.aboubakarisar.tech", sourceNote: "Private repository",
+    },
+    {
+      slug: "graveyard", title: "The Graveyard of My Ideas", category: "Interactive archive",
+      summary: "The part of this portfolio that usually stays in the basement. Dig up an abandoned project, read its embarrassingly specific obituary and vote for a comeback.",
+      stack: ["JavaScript", "HTML", "CSS"],
+      liveUrl: "https://graveyard.aboubakarisar.tech", liveLabel: "Dig one up", repoUrl: "https://github.com/AboubakarArisar/graveyard-of-ideas",
+    },
+  ] satisfies Omit<Project, "year" | "vibe">[]).map(p => ({ ...p, year: "2026", vibe: true })),
 ];
 
 export const featuredProjects = projects.filter(p => p.featured);

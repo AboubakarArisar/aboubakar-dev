@@ -1,8 +1,6 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function NotFound() {
-  useEffect(() => { document.title = "Page not found | Abou Bakar"; }, []);
   return (
     <div className="page wrap not-found">
       <p className="meta">404 / Route not found</p>

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { LocalTime, Portrait } from "../components/Portrait";
 import { AboutIntro } from "./About";
 import Skills from "../components/Skills";
@@ -7,7 +6,6 @@ import Experience from "../components/Experience";
 import { site } from "../data/site";
 
 export default function Homepage() {
-  useEffect(() => { document.title = "Abou Bakar | Portfolio"; }, []);
 
   return (
     <>

@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { featuredProjects, otherProjects } from "../data/projects";
 import type { Project } from "../data/projects";
 
@@ -69,10 +68,32 @@ function Feature({ project, index }: { project: Project; index: number }) {
   );
 }
 
+const filters = [
+  { id: "all", label: "All", match: () => true },
+  { id: "shipped", label: "Shipped work", match: (p: Project) => !p.vibe },
+  { id: "vibe", label: "Vibe coded", match: (p: Project) => !!p.vibe },
+] as const;
+
 function ProjectIndex({ detailed = false }: { detailed?: boolean }) {
+  const [params, setParams] = useSearchParams();
+  const active = filters.find(f => f.id === params.get("filter")) ?? filters[0];
+  const list = otherProjects.filter(active.match);
   return (
-    <ol className="index">
-      {otherProjects.map(project => (
+    <>
+      <div className="index-head">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {filters.map(f => (
+            <button key={f.id} type="button" className="filter meta" aria-pressed={f === active}
+              onClick={() => setParams(p => { if (f.id === "all") p.delete("filter"); else p.set("filter", f.id); return p; }, { replace: true, state: { keepScroll: true } })}>
+              {f.label} <span className="filter-count">{otherProjects.filter(f.match).length}</span>
+            </button>
+          ))}
+        </div>
+        <span className="meta" aria-live="polite">{list.length} projects</span>
+      </div>
+      {active.id === "vibe" && <p className="filter-note">Small, finished and live. Built fast in late 2026, pairing with Claude Code and ChatGPT Codex.</p>}
+      <ol className="index">
+      {list.map(project => (
         <li key={project.slug} className="index-row grid">
           {project.cover && (
             <div className="index-thumb">
@@ -91,7 +112,8 @@ function ProjectIndex({ detailed = false }: { detailed?: boolean }) {
           <div className="index-links"><ProjectLinks project={project} /></div>
         </li>
       ))}
-    </ol>
+      </ol>
+    </>
   );
 }
 
@@ -108,10 +130,7 @@ export function SelectedWork({ page = false }: { page?: boolean }) {
       <div>
         {featuredProjects.map((project, index) => <Feature key={project.slug} project={project} index={index} />)}
       </div>
-      <div className="index-head">
-        <h2 className="meta">More work</h2>
-        <span className="meta">{otherProjects.length} projects</span>
-      </div>
+      <h2 className="meta more-work">More work</h2>
       <ProjectIndex detailed={page} />
       {!page && <p className="all-work"><Link className="link" to="/projects">Every project, with details <span aria-hidden="true">→</span></Link></p>}
     </section>
@@ -119,7 +138,6 @@ export function SelectedWork({ page = false }: { page?: boolean }) {
 }
 
 export default function Projects() {
-  useEffect(() => { document.title = "Projects | Abou Bakar"; }, []);
   return (
     <div className="page">
       <SelectedWork page />

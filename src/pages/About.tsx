@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Portrait } from "../components/Portrait";
 import { site } from "../data/site";
 
@@ -32,7 +31,6 @@ export function AboutIntro({ page = false }: { page?: boolean }) {
 }
 
 export default function About() {
-  useEffect(() => { document.title = "About | Abou Bakar"; }, []);
   return (
     <div className="page">
       <AboutIntro page />

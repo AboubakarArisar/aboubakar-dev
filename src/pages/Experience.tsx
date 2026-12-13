@@ -1,9 +1,7 @@
-import { useEffect } from "react";
 import Experience from "../components/Experience";
 import Skills from "../components/Skills";
 
 export default function ExperiencePage() {
-  useEffect(() => { document.title = "Experience | Abou Bakar"; }, []);
   return (
     <div className="page">
       <Experience page />

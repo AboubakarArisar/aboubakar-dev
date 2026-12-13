@@ -14,10 +14,13 @@ import ExperiencePage from "./pages/Experience";
 import NotFound from "./pages/404";
 import ScrollToTop from "./pages/ScrollToTop";
 import ScrollAnimations from "./components/ScrollAnimations";
+import Seo from "./components/Seo";
+import Analytics from "./components/Analytics";
 
 const AppRouter: React.FC = () => {
   return (
     <Router>
+      <Seo />
       <ScrollToTop />
       <ScrollAnimations />
       <a className='skip-link' href='#main'>Skip to content</a>
@@ -34,6 +37,7 @@ const AppRouter: React.FC = () => {
           </Routes>
         </main>
         <Footer />
+        <Analytics />
       </div>
     </Router>
   );

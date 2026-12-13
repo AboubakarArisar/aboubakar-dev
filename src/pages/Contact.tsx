@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { FormEvent } from "react";
 import { site } from "../data/site";
 
@@ -8,7 +8,6 @@ export default function Contact() {
   const [isCalendlyOpen, setCalendlyOpen] = useState(false);
   const [formError, setFormError] = useState("");
   const darkMode = document.documentElement.dataset.theme === "dark";
-  useEffect(() => { document.title = "Contact | Abou Bakar"; }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
