@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { featuredProjects, otherProjects } from "../data/projects";
+import { projects, featuredProjects, otherProjects } from "../data/projects";
 import type { Project } from "../data/projects";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,28 +70,13 @@ function Feature({ project, index }: { project: Project; index: number }) {
 
 const filters = [
   { id: "all", label: "All", match: () => true },
-  { id: "shipped", label: "Shipped work", match: (p: Project) => !p.vibe },
-  { id: "vibe", label: "Vibe coded", match: (p: Project) => !!p.vibe },
+  { id: "mine", label: "Mine", match: (p: Project) => !p.assistant },
+  { id: "claude", label: "Claude", match: (p: Project) => p.assistant === "claude" },
+  { id: "gpt", label: "GPT", match: (p: Project) => p.assistant === "gpt" },
 ] as const;
 
-function ProjectIndex({ detailed = false }: { detailed?: boolean }) {
-  const [params, setParams] = useSearchParams();
-  const active = filters.find(f => f.id === params.get("filter")) ?? filters[0];
-  const list = otherProjects.filter(active.match);
+function ProjectIndex({ list, detailed }: { list: Project[]; detailed: boolean }) {
   return (
-    <>
-      <div className="index-head">
-        <div className="filters" role="group" aria-label="Filter projects">
-          {filters.map(f => (
-            <button key={f.id} type="button" className="filter meta" aria-pressed={f === active}
-              onClick={() => setParams(p => { if (f.id === "all") p.delete("filter"); else p.set("filter", f.id); return p; }, { replace: true, state: { keepScroll: true } })}>
-              {f.label} <span className="filter-count">{otherProjects.filter(f.match).length}</span>
-            </button>
-          ))}
-        </div>
-        <span className="meta" aria-live="polite">{list.length} projects</span>
-      </div>
-      {active.id === "vibe" && <p className="filter-note">Small, finished and live. Built fast in late 2026, pairing with Claude Code and ChatGPT Codex.</p>}
       <ol className="index">
       {list.map(project => (
         <li key={project.slug} className="index-row grid">
@@ -113,11 +98,14 @@ function ProjectIndex({ detailed = false }: { detailed?: boolean }) {
         </li>
       ))}
       </ol>
-    </>
   );
 }
 
 export function SelectedWork({ page = false }: { page?: boolean }) {
+  const [params, setParams] = useSearchParams();
+  const active = filters.find(f => f.id === params.get("filter")) ?? filters[0];
+  const featured = featuredProjects.filter(active.match);
+  const list = otherProjects.filter(active.match);
   const Heading = page ? "h1" : "h2";
   return (
     <section id="work" className="section wrap" aria-labelledby="work-title">
@@ -127,11 +115,22 @@ export function SelectedWork({ page = false }: { page?: boolean }) {
           <Heading id="work-title" className="section-title">Things I've built and shipped.</Heading>
         </div>
       </div>
-      <div>
-        {featuredProjects.map((project, index) => <Feature key={project.slug} project={project} index={index} />)}
+      <div className="index-head">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {filters.map(f => (
+            <button key={f.id} type="button" className="filter meta" aria-pressed={f === active}
+              onClick={() => setParams(p => { if (f.id === "all") p.delete("filter"); else p.set("filter", f.id); return p; }, { replace: true, state: { keepScroll: true } })}>
+              {f.label} <span className="filter-count">{projects.filter(f.match).length}</span>
+            </button>
+          ))}
+        </div>
+        <span className="meta" aria-live="polite">{list.length + featured.length} projects</span>
       </div>
-      <h2 className="meta more-work">More work</h2>
-      <ProjectIndex detailed={page} />
+      <div>
+        {featured.map((project, index) => <Feature key={project.slug} project={project} index={index} />)}
+      </div>
+      {featured.length > 0 && list.length > 0 && <h2 className="meta more-work">More work</h2>}
+      <ProjectIndex list={list} detailed={page} />
       {!page && <p className="all-work"><Link className="link" to="/projects">Every project, with details <span aria-hidden="true">→</span></Link></p>}
     </section>
   );
