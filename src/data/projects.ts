@@ -51,7 +51,7 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/AboubakarArisar/castlehub",
   },
   {
-    slug: "lastlight",
+    slug: "lastlight", assistant: "gpt",
     title: "Last Light",
     category: "Browser game",
     year: "2026",
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     sourceNote: "Private repository",
   },
   {
-    slug: "droplr", assistant: "claude",
+    slug: "droplr",
     title: "Droplr",
     category: "File sharing",
     year: "2025",
@@ -192,7 +192,7 @@ export const projects: Project[] = [
       liveUrl: "https://chronos.aboubakarisar.tech", repoUrl: "https://github.com/AboubakarArisar/chronos",
     },
     {
-      slug: "nuvqara", assistant: "claude", title: "Nuvqara", category: "Security scanner",
+      slug: "nuvqara", title: "Nuvqara", category: "Security scanner",
       summary: "A security scanner for apps built with AI coding agents. Finds committed secrets and known-vulnerable dependencies, explains them, writes fix prompts for Claude Code, Cursor and Codex, then verifies the fix on the next scan.",
       stack: ["React", "TypeScript", "Rust", "Cloudflare Pages", "D1", "R2"],
       cover: { alt: "Nuvqara landing page: the headline 'Find what leaked. Fix it with your agent.' beside a sample security report.", ...screenshot },
