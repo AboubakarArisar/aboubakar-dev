@@ -1,0 +1,74 @@
+.night{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#312741,#0c0b17 70%);color:#fff2db;display:flex;flex-direction:column;font:15px/1.5 Inter,sans-serif;color-scheme:dark;isolation:isolate}
+.night *{box-sizing:border-box}
+.night nav,.night nav div,.objects{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.night nav{padding:12px 3vw;border-bottom:1px solid #ffffff24;background:#0c0b17;z-index:8}
+.night button,.night a,.night select{padding:10px 15px;border-radius:30px;color:inherit;cursor:pointer;display:inline-block;text-decoration:none;font:inherit}
+.night button:hover,.night a:hover,.night button[aria-pressed=true]{background:#ffd096;color:#201324}
+.night button:focus-visible,.night a:focus-visible{outline:2px solid coral}
+.night h1{font:italic clamp(42px,5vw,88px)/1 Georgia,serif;letter-spacing:-.055em;margin:12px 0}
+.night small{font:12px monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffd096}
+.night section,.journey{position:relative;flex:1;min-height:0;overflow:auto}
+.nightTitle{position:absolute;top:5%;left:5%;pointer-events:none;z-index:1;text-shadow:0 3px 15px #100e18}
+.stage{position:absolute;inset:0 0 72px}
+.stage button{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;padding:0;z-index:2}
+.stage button[hidden]{display:none}
+.stage button:before{content:"";display:block;margin:auto;width:11px;height:11px;border:2px solid white;background:#f59854;border-radius:50%;box-shadow:0 0 0 6px #ffbe7044,0 0 20px #f59854}
+.stage span{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:#181322;padding:5px 10px;color:white;border-radius:12px;opacity:0}
+.stage button:is(:hover,:focus) span{opacity:1}
+.objects{position:absolute;bottom:2%;width:100%;justify-content:center}
+.objects button,.universe a,.journey button,.desktop a{border:1px solid #fff4}
+.journey{scroll-snap-type:y proximity}
+.journey article{height:100%;min-height:430px;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:end;padding:7vw;background:linear-gradient(#342449,hsl(var(--hue) 70% 68%) 62%,#27192c)}
+.journey article>div:last-child{position:relative;max-width:610px}
+.night p{line-height:1.65;margin:15px 0 24px}
+.sun{position:absolute;top:12%;right:18%;width:22vmin;aspect-ratio:1;border-radius:50%;background:#ffe7ad;box-shadow:0 0 100px #ffcf83}
+.dunes,.dunes:before,.dunes:after{position:absolute;inset:43% -10% -40%;background:#703743;transform:rotate(-8deg);border-radius:50% 50% 0 0}
+.dunes:before,.dunes:after{content:"";inset:5% -10% -50%;background:#422134;transform:rotate(20deg)}
+.dunes:after{inset:12% -10% -60%;background:#180f21;transform:rotate(5deg)}
+.universe{display:grid;grid-template-columns:55% 45%;align-items:center;background:radial-gradient(circle at 20% 30%,#fff7 .6px,transparent 1px) 0 0/49px 57px,radial-gradient(ellipse at 20% 45%,#30214e,transparent 60%)}
+.sky{width:min(53vw,78vh);aspect-ratio:1;position:relative;margin:auto;border-radius:50%;border:1px solid #fff2;box-shadow:inset 0 0 60px #9767ff11}
+.sky button,.sky button:hover,.sky button[aria-pressed=true]{position:absolute;transform:translate(-50%,-50%);padding:5px;background:none;width:12%;aspect-ratio:1}
+.sky i{display:block;border-radius:50%;width:100%;height:100%;background:radial-gradient(circle at 28% 24%,#fff5c1,#e58246 28%,#68314a 49%,#160d28 73%);box-shadow:0 0 20px #f9886233;transition:transform .5s}
+.sky button:nth-child(3n) i:after{content:"";position:absolute;inset:35% -14%;border:2px solid #eaa676;border-radius:50%;transform:rotate(-30deg)}
+.sky button:is(:hover,[aria-pressed=true]) i{transform:scale(1.35);outline:1px solid #fff;outline-offset:5px}
+.universe article{padding:4vw;animation:arrive .46s ease-out}
+.universe h1{font-size:clamp(35px,4vw,70px)}
+.universe img{width:100%;max-height:28vh;object-fit:cover;object-position:top;border-radius:14px}
+.universe select{display:block;margin-top:20px;background:#201a30;max-width:100%;border:1px solid #fff3}
+@keyframes arrive{from{transform:translateY(15px) scale(.94);opacity:0}}
+.desktop{background:radial-gradient(ellipse at 70% 84%,#fead63,#994464 23%,#332448 45%,#141326 68%)}
+.desktop.wall1{background:linear-gradient(165deg,#37224b,#da664e)}
+.desktop.wall2{background:linear-gradient(145deg,#0d383e,#59987d)}
+.desktop aside{display:flex;flex-direction:column;width:116px;padding-top:10px}
+.desktop b{display:block;font-size:25px}
+.desktop small{position:absolute;right:16px;bottom:16px}
+.desktop article{position:absolute;left:28%;top:9%;width:min(590px,64%);background:#141222fa;box-shadow:0 24px 70px #10091b80;border:1px solid #fff3;border-radius:15px;overflow:hidden}
+.desktop article>div{max-height:49vh;overflow:auto;padding:20px}
+.desktop article button{display:block}
+.desktop header{display:flex;align-items:center;justify-content:space-between;cursor:grab;background:#373044;padding-left:20px;touch-action:none}
+.desktop input{max-width:80%;background:#231f34;padding:6px}
+@media(max-width:800px){
+.night{font-size:13px}
+.night nav{padding:5px}
+.night nav div{order:3;width:100%;justify-content:center}
+.night button,.night a{padding:10px}
+.stage{inset:80px 0 105px}
+.stage button{padding:0}
+.nightTitle{top:3%}
+.universe{display:block;padding:20px}
+.sky{width:88vw}
+.desktop aside{flex-direction:row;flex-wrap:wrap;width:100%;justify-content:center}
+.desktop article{top:26%;width:94%;left:3%}
+.objects{gap:4px}
+}
+@media(max-height:530px){.nightTitle{display:none}.stage{inset:0 0 55px}.objects{flex-wrap:nowrap;overflow:auto;justify-content:start}.desktop article{top:0;left:25%;width:72%}.desktop aside{width:25%}}
+@media(prefers-reduced-motion:reduce){.night *{animation:none!important;transition:none!important}}
+.sky button[data-world="droplr"] i{border-radius:12%;transform:rotate(30deg);background:linear-gradient(130deg,#bcffff,#389be0 48%,#14294d 50%);box-shadow:0 0 24px #69daff}
+.sky button[data-world="nuvqara"] i{border:4px double #ffe29e;background:linear-gradient(90deg,#6bc7ba 28%,transparent 28% 72%,#6bc7ba 72%);border-radius:5%}
+.sky button[data-world="farsun"] i{background:#ffdf89;box-shadow:0 0 30px #ff9844}
+.sky button[data-world="graveyard"] i{background:radial-gradient(circle at 35% 28%,#51465e 10%,transparent 11%),radial-gradient(circle at 25% 20%,#c1bdcd,#20152c 70%)}
+.sky button[data-world="thar-safar"] i{background:linear-gradient(155deg,#ffa870 45%,#ffdd9f 46% 62%,#904531 63%)}
+.journey article:not(:first-child) .city{position:absolute;inset:27% 0 35%;background:#442138;clip-path:polygon(0 30%,8% 30%,8% 54%,14% 54%,14% 6%,19% 6%,19% 34%,27% 34%,27% 67%,35% 67%,35% 46%,43% 46%,43% 66%,60% 66%,60% 30%,66% 30%,66% 60%,74% 60%,74% 20%,79% 20%,79% 42%,90% 42%,90% 10%,96% 10%,96% 45%,100% 45%,100% 100%,0 100%)}
+.journey article:last-child .city{background:repeating-linear-gradient(90deg,#221733 0 16px,transparent 16px 21px),repeating-linear-gradient(#221733 0 14px,#ffda93 14px 18px)}
+@media(max-width:520px){.stage button{width:30px;height:30px}.nightTitle{top:6%}.objects{bottom:5%}}
+@media(min-width:801px){.nightTitle{left:3%}.nightTitle h1{font-size:4.4vw}}
