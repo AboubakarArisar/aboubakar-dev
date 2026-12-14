@@ -17,14 +17,7 @@
 .stage button:is(:hover,:focus) span{opacity:1}
 .objects{position:absolute;bottom:2%;width:100%;justify-content:center}
 .objects button,.universe a,.journey button,.desktop a{border:1px solid #fff4}
-.journey{scroll-snap-type:y proximity}
-.journey article{height:100%;min-height:430px;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:end;padding:7vw;background:linear-gradient(#342449,hsl(var(--hue) 70% 68%) 62%,#27192c)}
-.journey article>div:last-child{position:relative;max-width:610px}
 .night p{line-height:1.65;margin:15px 0 24px}
-.sun{position:absolute;top:12%;right:18%;width:22vmin;aspect-ratio:1;border-radius:50%;background:#ffe7ad;box-shadow:0 0 100px #ffcf83}
-.dunes,.dunes:before,.dunes:after{position:absolute;inset:43% -10% -40%;background:#703743;transform:rotate(-8deg);border-radius:50% 50% 0 0}
-.dunes:before,.dunes:after{content:"";inset:5% -10% -50%;background:#422134;transform:rotate(20deg)}
-.dunes:after{inset:12% -10% -60%;background:#180f21;transform:rotate(5deg)}
 .universe{display:grid;grid-template-columns:55% 45%;align-items:center;background:radial-gradient(circle at 20% 30%,#fff7 .6px,transparent 1px) 0 0/49px 57px,radial-gradient(ellipse at 20% 45%,#30214e,transparent 60%)}
 .sky{width:min(53vw,78vh);aspect-ratio:1;position:relative;margin:auto;border-radius:50%;border:1px solid #fff2;box-shadow:inset 0 0 60px #9767ff11}
 .sky button,.sky button:hover,.sky button[aria-pressed=true]{position:absolute;transform:translate(-50%,-50%);padding:5px;background:none;width:12%;aspect-ratio:1}
@@ -68,8 +61,8 @@
 .sky button[data-world="farsun"] i{background:#ffdf89;box-shadow:0 0 30px #ff9844}
 .sky button[data-world="graveyard"] i{background:radial-gradient(circle at 35% 28%,#51465e 10%,transparent 11%),radial-gradient(circle at 25% 20%,#c1bdcd,#20152c 70%)}
 .sky button[data-world="thar-safar"] i{background:linear-gradient(155deg,#ffa870 45%,#ffdd9f 46% 62%,#904531 63%)}
-.journey article:not(:first-child) .city{position:absolute;inset:27% 0 35%;background:#442138;clip-path:polygon(0 30%,8% 30%,8% 54%,14% 54%,14% 6%,19% 6%,19% 34%,27% 34%,27% 67%,35% 67%,35% 46%,43% 46%,43% 66%,60% 66%,60% 30%,66% 30%,66% 60%,74% 60%,74% 20%,79% 20%,79% 42%,90% 42%,90% 10%,96% 10%,96% 45%,100% 45%,100% 100%,0 100%)}
-.journey article:last-child .city{background:repeating-linear-gradient(90deg,#221733 0 16px,transparent 16px 21px),repeating-linear-gradient(#221733 0 14px,#ffda93 14px 18px)}
+
+
 @media(max-width:520px){.stage button{width:30px;height:30px}.nightTitle{top:6%}.objects{bottom:5%}}
 @media(min-width:801px){.nightTitle{left:3%}.nightTitle h1{font-size:4.4vw}}
 .study{aspect-ratio:4/5}
@@ -92,3 +85,25 @@
 .night .sky{border-color:var(--line)}
 .night .sky button:hover{background:none}
 @media(max-width:860px){.study{max-height:42vh;margin:auto}.study canvas{max-width:100%}}
+.night .film{display:grid;grid-template-columns:36% 64%;grid-template-rows:1fr auto;align-items:center;overflow:auto}
+.film .prints{grid-column:2;grid-row:1;height:100%;min-height:260px;position:relative;touch-action:pan-y}
+.prints>div{position:absolute;inset:0;margin:auto;width:94%;aspect-ratio:1.5;background:url(/journey.webp) 0 0/200% 200%}
+.prints:has(canvas)>div{display:none}
+.prints canvas{position:absolute;inset:0}
+.story{padding:12px 2vw 12px 0;grid-column:1;grid-row:1}
+.story h2{font-size:clamp(40px,5.6vw,90px);font-weight:650;line-height:1.04;letter-spacing:-.06em;margin-top:18px}
+.story p{color:var(--muted);max-width:39ch;font-size:clamp(16px,1.3vw,21px)}
+.night .story button{padding-inline:0;color:var(--accent);background:transparent}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);grid-column:1/-1}
+.night .stops button{border-top:1px solid var(--line);padding:18px 0;text-align:left}
+.night .stops button[aria-pressed=true]{border-top:3px solid var(--accent)}
+@media(prefers-reduced-motion:no-preference){.story>div{animation:arrive .55s ease-out}}
+@media(max-width:760px){
+.night:has(.film){height:auto;min-height:0}
+.night .film{display:flex;flex-direction:column;align-items:stretch}
+.film .prints{height:63vw;min-height:0}
+.story{padding:16px 0}
+.story h2{margin-top:8px}
+.night .stops button{font-size:13px}
+}
+.night#studio{scroll-margin-top:0}.night .stops button:hover{color:var(--bg);background:var(--accent)}@media(min-width:761px){.night:has(.film){min-height:520px;height:calc(100svh - var(--nav-h) - 36px)}}

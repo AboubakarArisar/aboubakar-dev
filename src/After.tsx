@@ -6,8 +6,8 @@ import "./after.css"
 const tabs=["Room","Journey","AbouOS","Universe"]
 const chapters=[
  ["Umerkot","The Thar Desert","I grew up in a border community in Sindh. Years later, I built Thar Safar so you could ride through the landscape I remember."],
- ["Karachi","A scholarship","A visit to our school in 2015 led to a scholarship. I left home to continue my education in Karachi."],
- ["Sukkur","The first one","I studied computer science at Sukkur IBA University and became the first computer science graduate from my community."],
+ ["Karachi","A scholarship","In 2015, a visit to my school changed where I’d study next. A scholarship took me to Karachi for my intermediate education."],
+ ["Sukkur","Computer science","I studied computer science at Sukkur IBA University and became the first computer science graduate from my community."],
  ["Lahore","After midnight","These days I build software in Lahore. When the workday ends, I make games, tools and the occasional graveyard for unfinished ideas."]
 ]
 const objects=["Books","Window","Laptop","Notebook","Phone","Bicycle","Telescope"]
@@ -42,9 +42,50 @@ function Room({go}:{go:(i:number)=>void}){
  <div className="objects">{objects.map((o,i)=><button key={o} onClick={()=>go(i)}>{o}</button>)}</div></section>
 }
 function Journey({go}:{go:(i:number)=>void}){
- return <div className="journey">{chapters.map(([place,title,body],i)=><article key={place} style={{"--hue":i*66} as React.CSSProperties}>
- <div className="sun"/><div className="city"/><div className="dunes"/><div><small>0{i+1} / 04　 ·　 {place}</small><h1>{title}</h1><p>{body}</p>{i===3?<button onClick={()=>go(3)}>Explore my work ↗</button>:<small>Scroll to continue ↓</small>}</div>
- </article>)}</div>
+ const host=useRef<HTMLDivElement>(null)
+ const gallery=useRef<ReturnType<typeof import("./night.js").gallery>|null>(null)
+ const [index,set]=useState(0)
+ const active=useRef(0)
+ const touch=useRef(0)
+ useEffect(()=>{
+  let stopped=false
+  const el=host.current!
+  import("./night.js").then(({gallery:build})=>{
+   if(stopped)return
+   gallery.current=build(el)
+   gallery.current.select(active.current)
+  }).catch(()=>{/* The static print remains available without WebGL. */})
+  let last=0
+  function wheel(e:WheelEvent){
+   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+   const next=active.current+Math.sign(delta)
+   if(next<0||next>=chapters.length||e.ctrlKey)return
+   e.preventDefault()
+   if(Math.abs(delta)<5||Date.now()-last<800)return
+   last=Date.now();select(next)
+  }
+  el.addEventListener("wheel",wheel,{passive:false})
+  return ()=>{stopped=true;el.removeEventListener("wheel",wheel);gallery.current?.dispose();gallery.current=null}
+ },[])
+ function select(i:number){
+  active.current=Math.max(0,Math.min(chapters.length-1,i))
+  set(active.current);gallery.current?.select(active.current)
+ }
+ const [place,title,body]=chapters[index]
+ return <section className="film" aria-label="From Thar to Lahore" onKeyDown={e=>{
+  if(e.key==="ArrowRight")select(index+1)
+  if(e.key==="ArrowLeft")select(index-1)
+ }}>
+ <div className="prints" ref={host} role="img" aria-label={["A bicycle in the Thar dunes","A Karachi bus at dusk","The bridges over the Indus","A desk overlooking Lahore"][index]}
+ onTouchStart={e=>{touch.current=e.touches[0].clientX}}
+ onTouchEnd={e=>{const dx=touch.current-e.changedTouches[0].clientX;if(Math.abs(dx)>40)select(index+Math.sign(dx))}}>
+ <div style={{backgroundPosition:(index%2)*100+"% "+Math.floor(index/2)*100+"%"}}/>
+ </div>
+ <div className="story" aria-live="polite"><div key={place}>
+ <small>0{index+1} / 04　 ·　 {title}</small><h2>{place}<span className="accent">.</span></h2><p>{body}</p>
+ </div><button className="link" onClick={()=>index===3?go(3):select(index+1)}>{index===3?"Explore my work ↗":"Next stop · "+chapters[index+1][0]+" →"}</button></div>
+ <div className="stops">{chapters.map(([city],i)=><button key={city} aria-pressed={index===i} onClick={()=>select(i)}>{city}</button>)}</div>
+ </section>
 }
 function Universe({initial}:{initial:number}){
  const [index,pick]=useState(initial)
@@ -80,7 +121,7 @@ function Desktop({open,play,music}:{open:(i:number)=>void,play:()=>void,music:bo
  <small title="Try midnight in Terminal">AbouOS　·　{windows.length} open</small></section>
 }
 export default function After(){
- const [tab,set]=useState(0),[index,pick]=useState(0),[sound,toggle]=useState(false),[music,play]=useState(false)
+ const [tab,set]=useState(1),[index,pick]=useState(0),[sound,toggle]=useState(false),[music,play]=useState(false)
  useEffect(()=>{
  if(!sound&&!music)return
  const ctx=new AudioContext()
@@ -106,8 +147,8 @@ export default function After(){
  return <><section className="hero wrap grid">
  <div className="hero-text"><p className="meta hero-eyebrow">Abou Bakar Arisar / Experiments</p>
  <h1 className="hero-title">After <span className="accent">Hours.</span></h1>
- <p className="hero-lede">A room in Lahore, a bicycle in Thar, and a telescope pointed at Saturn. Pick an object to see where it takes you.</p>
- <div className="hero-actions"><a className="button" href="#studio">Enter the room ↓</a><a className="link" href="/">Back home ↗</a></div></div>
+ <p className="hero-lede">From the dunes of Thar to a desk in Lahore. Four places that shaped what I build.</p>
+ <div className="hero-actions"><a className="button" href="#studio" onClick={()=>set(1)}>Follow the journey ↓</a><a className="link" href="/">Back home ↗</a></div></div>
  <Sculpture/></section>
  <div className="night wrap" id="studio"><nav><div>{tabs.map((s,i)=><button key={s} aria-pressed={tab===i} onClick={()=>{pick(0);set(i)}}>{s}</button>)}</div><button aria-pressed={sound} onClick={()=>toggle(!sound)}>Rain {sound?"on":"off"}</button>{music&&<button onClick={()=>play(false)}>♫ Pause</button>}</nav>
  {tab===0?<Room go={go}/>:tab===1?<Journey go={set}/>:tab===2?<Desktop open={open} play={()=>play(!music)} music={music}/>:<Universe initial={index}/>}</div></>

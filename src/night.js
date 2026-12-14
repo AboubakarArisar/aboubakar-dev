@@ -137,3 +137,65 @@ export function sculpt(host){
  observer.observe(host);resize.observe(host);window.addEventListener('pointermove',move)
  return ()=>{window.removeEventListener('pointermove',move);observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);geo.dispose();material.dispose();renderer.dispose();renderer.domElement.remove()}
 }
+
+export function gallery(host){
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ const camera=new T.PerspectiveCamera(42,1,.1,90)
+ const scene=new T.Scene()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const frames=[],textures=[]
+ let x=0,target=0,tilt=0,aim=0,raf=0,visible=true,disposed=false
+ const atlas=new T.TextureLoader().load('/journey.webp',()=>{
+  if(disposed)return
+  for(const map of textures)map.needsUpdate=true
+  host.append(renderer.domElement)
+  render()
+ })
+ atlas.colorSpace=T.SRGBColorSpace
+ scene.add(new T.HemisphereLight(0xfff8ee,0x5e4440,1.5))
+ const light=new T.DirectionalLight(0xffeee6,2.1)
+ light.position.set(-4,6,4);scene.add(light)
+ for(let i=0;i<4;i++){
+  const group=new T.Group()
+  group.position.set(i*7,0,0)
+  scene.add(group);frames.push(group)
+  const map=atlas.clone()
+  map.repeat.set(.496,.494)
+  map.offset.set(i%2*.5+.002,i<2?.503:.003)
+  textures.push(map)
+  const frame=new T.Mesh(new T.BoxGeometry(6.12,4.12,.18),new T.MeshStandardMaterial({color:0x312520,metalness:.3}))
+  const print=new T.Mesh(new T.PlaneGeometry(6,4),new T.MeshBasicMaterial({map}))
+  print.position.z=.095
+  const edge=new T.Mesh(new T.BoxGeometry(6.16,4.16,.045),new T.MeshStandardMaterial({color:0xbd241a}))
+  edge.position.z=-.12
+  group.add(frame,print,edge)
+ }
+ function render(){
+  cancelAnimationFrame(raf)
+  if(disposed||!visible)return
+  x+=reduced.matches?target-x:(target-x)*.087
+  tilt+=reduced.matches?-tilt:(aim-tilt)*.09
+  const depth=Math.sin(Math.PI*x)**2
+  camera.position.set(x*7+tilt,depth*.64,Math.max(5.7,8.4/camera.aspect)+depth*2)
+  camera.lookAt(x*7,0,0)
+  frames.forEach((g,i)=>{g.rotation.y=Math.max(-1,Math.min(1,x-i))*.55-.055;g.rotation.x=-.025})
+  renderer.render(scene,camera)
+  if(Math.abs(x-target)>.0005||(!reduced.matches&&Math.abs(tilt-aim)>.001))raf=requestAnimationFrame(render)
+ }
+ const resize=new ResizeObserver(()=>{
+  if(!host.clientWidth||!host.clientHeight)return
+  camera.aspect=host.clientWidth/host.clientHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(host.clientWidth,host.clientHeight);render()
+ })
+ const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;render()})
+ const move=e=>{aim=(e.clientX/innerWidth-.5)*1.4;render()}
+ resize.observe(host);observer.observe(host);host.addEventListener('pointermove',move)
+ return {select(i){target=i;render()},dispose(){
+  disposed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect()
+  host.removeEventListener('pointermove',move)
+  scene.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})
+  textures.forEach(m=>m.dispose());atlas.dispose();renderer.dispose();renderer.domElement.remove()
+ }}
+}
