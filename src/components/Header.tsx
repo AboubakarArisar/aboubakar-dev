@@ -6,6 +6,7 @@ const navLinks = [
   { to: "/projects", label: "Work" },
   { to: "/about", label: "About" },
   { to: "/experience", label: "Experience" },
+  { to: "/after-hours", label: "After Hours" },
   { to: "/contact", label: "Contact" },
 ];
 

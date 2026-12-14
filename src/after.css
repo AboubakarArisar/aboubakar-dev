@@ -72,3 +72,23 @@
 .journey article:last-child .city{background:repeating-linear-gradient(90deg,#221733 0 16px,transparent 16px 21px),repeating-linear-gradient(#221733 0 14px,#ffda93 14px 18px)}
 @media(max-width:520px){.stage button{width:30px;height:30px}.nightTitle{top:6%}.objects{bottom:5%}}
 @media(min-width:801px){.nightTitle{left:3%}.nightTitle h1{font-size:4.4vw}}
+.study{aspect-ratio:4/5}
+.night{position:relative;inset:auto;background:var(--bg);color:var(--text);font:inherit;height:85svh;min-height:630px;scroll-margin-top:var(--nav-h);margin-bottom:8vw}
+.night nav{background:var(--bg);border-block:1px solid var(--line);padding-inline:0}
+.night h1{font-family:inherit;font-style:normal;font-weight:650}
+.night small,.night button[aria-pressed=true]{color:var(--accent);background:none}
+.night button,.night a,.night select{border-radius:0}
+.night button:hover,.night a:hover{background:var(--accent);color:var(--bg)}
+.night button:focus-visible,.night a:focus-visible{outline-color:var(--accent)}
+.night .stage canvas,.night .sky,.night .journey article>div:not(:last-child){filter:grayscale(1) sepia(.17)}
+.night .stage button:before{background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.night .stage span,.night .desktop header{background:var(--text);color:var(--bg);border-radius:0}
+.night .objects button,.night .universe a,.night .journey button,.night .desktop a,.night select{border:1px solid var(--line)}
+.night .desktop,.night .universe,.night .journey article,.night select,.night .desktop input{background:var(--raised)}
+.night .desktop.wall1{background:var(--line)}
+.night .desktop.wall2{background:var(--bg)}
+.night .desktop article{background:var(--bg);border:1px solid var(--text);border-radius:0;box-shadow:8px 8px 0 var(--accent)}
+.night .journey article>div:last-child{background:var(--bg);padding:clamp(18px,3vw,48px)}
+.night .sky{border-color:var(--line)}
+.night .sky button:hover{background:none}
+@media(max-width:860px){.study{max-height:42vh;margin:auto}.study canvas{max-width:100%}}

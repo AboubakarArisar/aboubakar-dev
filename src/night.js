@@ -101,3 +101,39 @@ export function studio(host, labels) {
  resize.observe(host);host.addEventListener('pointermove',move)
  return ()=>{resize.disconnect();cancelAnimationFrame(frameId);host.removeEventListener('pointermove',move);scene.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});renderer.dispose();renderer.domElement.remove()}
 }
+
+export function sculpt(host){
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ host.append(renderer.domElement)
+ const scene=new T.Scene(),camera=new T.OrthographicCamera(-2,2,2.5,-2.5,.1,50)
+ camera.position.set(4,3.5,7);camera.lookAt(0,0,0)
+ const group=new T.Group()
+ scene.add(group,new T.HemisphereLight(0xfff5ed,0x752c21,1.25))
+ for(const [x,y,z,p] of [[4,5,2,3],[-4,2,-3,5],[-1,-2,4,1]]){
+  const light=new T.DirectionalLight(0xfff6ec,p)
+  light.position.set(x,y,z);scene.add(light)
+ }
+ const shape=new T.Shape()
+ shape.moveTo(-1.4,-.46);shape.lineTo(1.4,-.46);shape.lineTo(1.4,.46);shape.lineTo(-1.4,.46);shape.closePath()
+ const geo=new T.ExtrudeGeometry(shape,{depth:.045,bevelThickness:.013,bevelSize:.018,bevelSegments:3})
+ geo.rotateX(-Math.PI/2)
+ const material=new T.MeshStandardMaterial({color:0xc42518,metalness:.45,roughness:.26})
+ for(let i=0;i<36;i++){
+  const fin=new T.Mesh(geo,material);fin.position.y=(i-17.5)*.094;group.add(fin)
+ }
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let frame,turn=0,goal=0
+ function draw(t=0){
+  turn+=(goal-turn)*.08
+  group.rotation.y=t*.00022+turn
+  group.children.forEach((fin,i)=>{fin.rotation.y=(i-17.5)*(.077+.031*Math.sin(t*.0008+turn))})
+  renderer.render(scene,camera)
+  if(!still)frame=requestAnimationFrame(draw)
+ }
+ const move=e=>{goal=(e.clientX/innerWidth-.5)*2.8}
+ const observer=new IntersectionObserver(([entry])=>{cancelAnimationFrame(frame);if(entry.isIntersecting)draw()})
+ const resize=new ResizeObserver(()=>{renderer.setSize(host.clientWidth,host.clientHeight);if(still)draw()})
+ observer.observe(host);resize.observe(host);window.addEventListener('pointermove',move)
+ return ()=>{window.removeEventListener('pointermove',move);observer.disconnect();resize.disconnect();cancelAnimationFrame(frame);geo.dispose();material.dispose();renderer.dispose();renderer.domElement.remove()}
+}

@@ -17,6 +17,8 @@ import ScrollAnimations from "./components/ScrollAnimations";
 import Seo from "./components/Seo";
 import Analytics from "./components/Analytics";
 
+const After = React.lazy(() => import("./After"));
+
 const AppRouter: React.FC = () => {
   return (
     <Router>
@@ -28,6 +30,7 @@ const AppRouter: React.FC = () => {
         <Header />
         <main id='main' tabIndex={-1}>
           <Routes>
+            <Route path="/after-hours" element={<React.Suspense fallback={<div className="hero wrap">After Hours</div>}><After /></React.Suspense>} />
             <Route path='/' element={<Homepage />} />
             <Route path='/contact' element={<Contact />} />
             <Route path='/about' element={<About />} />

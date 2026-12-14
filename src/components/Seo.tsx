@@ -10,6 +10,7 @@ const pages: Record<string, { title: string; description: string }> = {
     title: "Projects | Abou Bakar Arisar",
     description: "Explore Abou Bakar Arisar's web apps, browser games and developer tools, including CastleHub, Last Light, Typeverse and Pindari Coders. Live demos and source code.",
   },
+  "/after-hours": { title: "After Hours | Abou Bakar Arisar", description: "A collection of interactive experiments by Abou Bakar Arisar." },
   "/about": {
     title: "About | Abou Bakar Arisar",
     description: "Meet Abou Bakar Arisar, a full-stack software engineer and Sukkur IBA Computer Science graduate based in Pakistan, building web products from interface to deployment.",

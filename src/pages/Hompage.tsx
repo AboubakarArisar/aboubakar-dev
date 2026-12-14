@@ -22,7 +22,6 @@ export default function Homepage() {
             <a className="button" href="#work">See the work <span aria-hidden="true">↓</span></a>
             <a className="link" href={site.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
             <a className="link" href={`mailto:${site.email}`}>Email me</a>
-            <a className="link" href="/after-hours">☾ After Hours</a>
           </div>
         </div>
         <figure className="hero-figure">

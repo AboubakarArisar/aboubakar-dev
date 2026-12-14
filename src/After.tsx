@@ -13,6 +13,17 @@ const chapters=[
 const objects=["Books","Window","Laptop","Notebook","Phone","Bicycle","Telescope"]
 const apps=["Projects","Terminal","Résumé","Music","Recycle bin","Wallpaper"]
 const grave=projects.find(p=>p.slug==="graveyard")!
+function Sculpture(){
+ const host=useRef<HTMLDivElement>(null)
+ useEffect(()=>{
+  let dispose:(()=>void)|undefined, stopped=false
+  import("./night.js").then(({sculpt})=>{
+   if(!stopped && host.current)dispose=sculpt(host.current)
+  }).catch(()=>{if(host.current)host.current.style.background="url(/portrait-768.webp) center/cover"})
+  return ()=>{stopped=true;dispose?.()}
+ },[])
+ return <figure className="hero-figure"><div ref={host} className="study" role="img" aria-label="A rotating sculpture of folded red metal fins"/><figcaption className="meta"><span>Study 01 / Torsion</span><span>Three.js</span></figcaption></figure>
+}
 function Room({go}:{go:(i:number)=>void}){
  const host=useRef<HTMLDivElement>(null)
  const [ready,set]=useState(false)
@@ -26,7 +37,7 @@ function Room({go}:{go:(i:number)=>void}){
   }).catch(()=>{if(!done)set(false)})
   return ()=>{done=true;dispose?.()}
  },[])
- return <section className="room"><div className="nightTitle"><small>LAHORE · PKT</small><h1>After Hours</h1></div>
+ return <section className="room">
  <div className="stage" ref={host}>{objects.map((o,i)=><button hidden={!ready} key={o} aria-label={o} onClick={()=>go(i)}><span>{o}</span></button>)}</div>
  <div className="objects">{objects.map((o,i)=><button key={o} onClick={()=>go(i)}>{o}</button>)}</div></section>
 }
@@ -92,6 +103,12 @@ export default function After(){
  if([3,5,6].includes(i)){open(projects.findIndex(p=>p.slug===({3:"graveyard",5:"thar-safar",6:"farsun"} as Record<number,string>)[i]));return}
  set(i===2?2:1)
  }
- return <main className="night"><nav><a href="/">← Portfolio</a><div>{tabs.map((s,i)=><button key={s} aria-pressed={tab===i} onClick={()=>{pick(0);set(i)}}>{s}</button>)}</div><button aria-pressed={sound} onClick={()=>toggle(!sound)}>Rain {sound?"on":"off"}</button>{music&&<button onClick={()=>play(false)}>♫ Pause</button>}</nav>
- {tab===0?<Room go={go}/>:tab===1?<Journey go={set}/>:tab===2?<Desktop open={open} play={()=>play(!music)} music={music}/>:<Universe initial={index}/>}</main>
+ return <><section className="hero wrap grid">
+ <div className="hero-text"><p className="meta hero-eyebrow">Abou Bakar Arisar / Experiments</p>
+ <h1 className="hero-title">After <span className="accent">Hours.</span></h1>
+ <p className="hero-lede">A room in Lahore, a bicycle in Thar, and a telescope pointed at Saturn. Pick an object to see where it takes you.</p>
+ <div className="hero-actions"><a className="button" href="#studio">Enter the room ↓</a><a className="link" href="/">Back home ↗</a></div></div>
+ <Sculpture/></section>
+ <div className="night wrap" id="studio"><nav><div>{tabs.map((s,i)=><button key={s} aria-pressed={tab===i} onClick={()=>{pick(0);set(i)}}>{s}</button>)}</div><button aria-pressed={sound} onClick={()=>toggle(!sound)}>Rain {sound?"on":"off"}</button>{music&&<button onClick={()=>play(false)}>♫ Pause</button>}</nav>
+ {tab===0?<Room go={go}/>:tab===1?<Journey go={set}/>:tab===2?<Desktop open={open} play={()=>play(!music)} music={music}/>:<Universe initial={index}/>}</div></>
 }
